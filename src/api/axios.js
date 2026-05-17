@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: " https://quizquest-backend-4d7w.onrender.com",
+  baseURL: "https://quizquest-backend-owmy.onrender.com/"
 });
 
 api.interceptors.request.use(

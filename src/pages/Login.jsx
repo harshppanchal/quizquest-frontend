@@ -53,8 +53,18 @@ if (role === "ROLE_ADMIN" || role === "ADMIN") {
   navigate("/quiz/start", { replace: true });
 }
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
-    } finally {
+  const status = err.response?.status;
+
+  if (status === 404) {
+    setError("User not found");
+  } else if (status === 401) {
+    setError("Invalid password");
+  } else if (status === 403) {
+    setError("Account is disabled");
+  } else {
+    setError(err.response?.data?.message || "Login failed");
+  }
+} finally {
       setLoading(false);
     }
   };
